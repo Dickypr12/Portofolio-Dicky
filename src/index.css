@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090e;
+  --color-surface: #0e121a;
+  --color-surface-light: #161c28;
+  --color-accent: #06b6d4;
+  --color-muted: #94a3b8;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-serif-italic: "Cormorant Garamond", serif;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background: linear-gradient(90deg, #06b6d4, #34d399, #38bdf8, #06b6d4);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 2.2s linear infinite;
+}
+
+.animate-gradient-bg {
+  background: linear-gradient(120deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.14), rgba(14, 18, 26, 0.95), rgba(6, 182, 212, 0.2));
+  background-size: 250% 250%;
+  animation: gradientFlow 3.5s ease infinite;
+}
+
+html.intro-pending #root {
+  opacity: 0;
+}
