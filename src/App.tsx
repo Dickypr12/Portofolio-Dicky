@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
@@ -34,6 +34,45 @@ const PORTRAIT_SRC = '/images/Potret_tanpa_background.png';
 export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const certSliderRef = useRef<HTMLDivElement>(null);
+  const projectSliderRef = useRef<HTMLDivElement>(null);
+  const isCertPaused = useRef(false);
+  const isProjectPaused = useRef(false);
+  const dragState = useRef<{ isDown: boolean; startX: number; scrollLeft: number }>({
+    isDown: false,
+    startX: 0,
+    scrollLeft: 0,
+  });
+  const projDragState = useRef<{ isDown: boolean; startX: number; scrollLeft: number }>({
+    isDown: false,
+    startX: 0,
+    scrollLeft: 0,
+  });
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const certEl = certSliderRef.current;
+      if (certEl && !isCertPaused.current) {
+        if (certEl.scrollLeft + certEl.clientWidth >= certEl.scrollWidth - 2) {
+          certEl.scrollLeft = 0;
+        } else {
+          certEl.scrollLeft += 1;
+        }
+      }
+
+      const projEl = projectSliderRef.current;
+      if (projEl && window.innerWidth < 768 && !isProjectPaused.current) {
+        if (projEl.scrollLeft + projEl.clientWidth >= projEl.scrollWidth - 2) {
+          projEl.scrollLeft = 0;
+        } else {
+          projEl.scrollLeft += 1;
+        }
+      }
+    }, 25);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -454,7 +493,39 @@ export function App() {
               <p className="text-sm text-muted">No projects matched "{searchQuery}".</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div
+              ref={projectSliderRef}
+              onMouseEnter={() => { isProjectPaused.current = true; }}
+              onMouseLeave={() => {
+                isProjectPaused.current = false;
+                projDragState.current.isDown = false;
+              }}
+              onMouseDown={(e) => {
+                const el = projectSliderRef.current;
+                if (!el) return;
+                projDragState.current = {
+                  isDown: true,
+                  startX: e.pageX - el.offsetLeft,
+                  scrollLeft: el.scrollLeft,
+                };
+              }}
+              onMouseUp={() => {
+                projDragState.current.isDown = false;
+              }}
+              onMouseMove={(e) => {
+                const el = projectSliderRef.current;
+                if (!el || !projDragState.current.isDown) return;
+                e.preventDefault();
+                const x = e.pageX - el.offsetLeft;
+                const walk = (x - projDragState.current.startX) * 1.5;
+                el.scrollLeft = projDragState.current.scrollLeft - walk;
+              }}
+              onTouchStart={() => { isProjectPaused.current = true; }}
+              onTouchEnd={() => {
+                window.setTimeout(() => { isProjectPaused.current = false; }, 1500);
+              }}
+              className="flex overflow-x-auto gap-4 pb-4 cursor-grab active:cursor-grabbing select-none md:cursor-auto md:select-auto md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0"
+            >
               {filteredProjects.map((project, index) => (
                 <motion.article
                   key={project.id}
@@ -465,7 +536,7 @@ export function App() {
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                   whileHover={{ scale: 1.02 }}
                   onClick={() => setSelectedProject(project)}
-                  className="group cursor-pointer bg-surface border border-white/10 rounded-2xl overflow-hidden hover:border-accent/60 hover:shadow-[0_20px_40px_rgba(6,182,212,0.12)] transition-all duration-300"
+                  className="snap-start shrink-0 w-[85vw] sm:w-[75vw] md:w-auto group cursor-pointer bg-surface border border-white/10 rounded-2xl overflow-hidden hover:border-accent/60 hover:shadow-[0_20px_40px_rgba(6,182,212,0.12)] transition-all duration-300"
                 >
                   <div className="aspect-[16/10] bg-slate-950 relative overflow-hidden p-2">
                     <img
@@ -710,11 +781,43 @@ export function App() {
                 </h3>
               </div>
               <span className="text-[11px] text-muted hidden sm:inline">
-                Geser ke kiri / kanan →
+                Geser / Tarik ke kiri atau kanan →
               </span>
             </div>
 
-            <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth">
+            <div
+              ref={certSliderRef}
+              onMouseEnter={() => { isCertPaused.current = true; }}
+              onMouseLeave={() => {
+                isCertPaused.current = false;
+                dragState.current.isDown = false;
+              }}
+              onMouseDown={(e) => {
+                const el = certSliderRef.current;
+                if (!el) return;
+                dragState.current = {
+                  isDown: true,
+                  startX: e.pageX - el.offsetLeft,
+                  scrollLeft: el.scrollLeft,
+                };
+              }}
+              onMouseUp={() => {
+                dragState.current.isDown = false;
+              }}
+              onMouseMove={(e) => {
+                const el = certSliderRef.current;
+                if (!el || !dragState.current.isDown) return;
+                e.preventDefault();
+                const x = e.pageX - el.offsetLeft;
+                const walk = (x - dragState.current.startX) * 1.5;
+                el.scrollLeft = dragState.current.scrollLeft - walk;
+              }}
+              onTouchStart={() => { isCertPaused.current = true; }}
+              onTouchEnd={() => {
+                window.setTimeout(() => { isCertPaused.current = false; }, 1500);
+              }}
+              className="flex gap-5 overflow-x-auto pb-4 cursor-grab active:cursor-grabbing select-none"
+            >
               {CERTIFICATES.map((cert) => (
                 <div
                   key={cert.id}
