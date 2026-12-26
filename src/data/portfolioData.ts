@@ -136,31 +136,60 @@ export const WORKFLOW_STEPS = [
 
 export const EXPERIENCES = [
   {
-    period: 'Oct 2026 – Dec 2026',
+    period: 'Oct 2026 â€“ Dec 2026',
     role: 'Full Stack Developer Intern',
     company: 'PT DumbWays Indonesia',
     desc: 'Independently engineered KenanganQR and Bersua Coffee POS from UI planning and database modeling to frontend, backend REST APIs, and deployment.',
     highlight: true,
   },
   {
-    period: 'Jan 2026 – Mar 2026',
+    period: 'Jan 2026 â€“ Mar 2026',
     role: 'Mixer Operator, Food Production',
     company: 'PT Prakarsa Alam Segar',
     desc: 'Operated food production mixing systems while strictly adhering to standard operating procedures and quality benchmarks.',
     highlight: false,
   },
   {
-    period: 'Jan 2022 – Dec 2025',
+    period: 'Jan 2022 â€“ Dec 2025',
     role: 'Courier / Delivery Partner',
     company: 'PT Global Ekspedisi Mandiri',
     desc: 'Managed parcel pickups, optimized daily delivery routes, and ensured accurate, on-time handovers to customers.',
     highlight: false,
   },
   {
-    period: 'Mar 2020 – Sep 2021',
+    period: 'Mar 2020 â€“ Sep 2021',
     role: 'Warehouse / Operational Staff',
     company: 'PT Cipar Sukses Bersama (Shopee)',
     desc: 'Supported fulfillment center operations including inventory handling, sorting, and warehouse organization.',
     highlight: false,
   },
+];
+
+export interface Certificate {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  image: string;
+  link?: string;
+}
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    id: 'dumbways-69',
+    title: 'Fullstack Developer Class – Batch #69',
+    issuer: 'DumbWays.id',
+    date: '2026',
+    image: '/images/certificates/dumbways.png',
+    link: 'https://dumbways.id/certificate?u=6b18aad811d62c0042a134d9',
+  },
+  {
+    id: 'komdigi-dts-2026',
+    title: 'Konsep Pemrograman – Micro Skill DTS 2026',
+    issuer: 'Komdigi (Pusat Pengembangan Literasi Digital)',
+    date: '2026',
+    image: '/images/certificates/komdigi-konsep-pemrograman.jpg',
+    link: 'https://digitalent.komdigi.go.id/cek-sertifikat?registrasi=2299793850-15711',
+  },
+
 ];

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  Award,
   Briefcase,
   Check,
   ChevronRight,
@@ -21,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  CERTIFICATES,
   EXPERIENCES,
   PROJECTS,
   WORKFLOW_STEPS,
@@ -586,21 +588,6 @@ export function App() {
 
                 <div className="flex justify-between items-start gap-2">
                   <div>
-                    <p className="text-sm font-semibold text-white">DumbWays.id – Batch #69</p>
-                    <p className="text-xs text-muted">Fullstack Developer Class</p>
-                  </div>
-                  <a
-                    href="https://dumbways.id/certificate?u=6b18aad811d62c0042a134d9"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[11px] text-accent hover:underline shrink-0"
-                  >
-                    Certificate ↗
-                  </a>
-                </div>
-
-                <div className="flex justify-between items-start gap-2">
-                  <div>
                     <p className="text-sm font-semibold text-white">SMAN 2 Babelan</p>
                     <p className="text-xs text-muted">Senior High School (2016 – 2019)</p>
                   </div>
@@ -702,6 +689,78 @@ export function App() {
                   DIGITAL SOLUTIONS.
                 </p>
               </div>
+            </div>
+          </motion.div>
+
+          {/* CERTIFICATES HORIZONTAL SLIDER */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="mt-14 pt-10 border-t border-white/10"
+          >
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <div>
+                <p className="text-xs font-semibold tracking-widest uppercase text-accent mb-1">
+                  CERTIFICATIONS &amp; TRAINING
+                </p>
+                <h3 className="font-display font-bold text-xl md:text-2xl text-white">
+                  Verified Certificates
+                </h3>
+              </div>
+              <span className="text-[11px] text-muted hidden sm:inline">
+                Geser ke kiri / kanan →
+              </span>
+            </div>
+
+            <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth">
+              {CERTIFICATES.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="snap-start shrink-0 w-[290px] sm:w-[340px] rounded-2xl bg-surface/80 border border-white/10 overflow-hidden hover:border-accent/40 transition-colors flex flex-col"
+                >
+                  <div className="aspect-[16/10] w-full bg-white/5 relative overflow-hidden flex items-center justify-center">
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                        if (fallback) fallback.style.display = 'flex';
+                      }}
+                    />
+                    <div className="hidden flex-col items-center justify-center text-center p-4 gap-2 text-muted">
+                      <Award className="w-8 h-8 text-accent/60" />
+                      <span className="text-[11px]">
+                        Upload foto sertifikat ke <code className="text-white/80">public{cert.image}</code>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-medium text-accent mb-1">{cert.issuer}</p>
+                      <h4 className="text-sm font-semibold text-white leading-snug">{cert.title}</h4>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[11px]">
+                      <span className="text-muted">{cert.date}</span>
+                      {cert.link && (
+                        <a
+                          href={cert.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-accent hover:underline font-medium"
+                        >
+                          Certificate <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
