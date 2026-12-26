@@ -191,5 +191,12 @@ export const CERTIFICATES: Certificate[] = [
     image: '/images/certificates/komdigi-konsep-pemrograman.jpg',
     link: 'https://digitalent.komdigi.go.id/cek-sertifikat?registrasi=2299793850-15711',
   },
-
+  {
+    id: 'komdigi-cyber-security-2026',
+    title: 'Introduction to Cyber Security and Career Awareness – Micro Skill DTS 2026',
+    issuer: 'Komdigi (Pusat Pengembangan Literasi Digital)',
+    date: '2026',
+    image: '/images/certificates/komdigi-cyber-security.png',
+    link: 'https://digitalent.komdigi.go.id/cek-sertifikat?registrasi=2299734850-30493',
+  },
 ];
